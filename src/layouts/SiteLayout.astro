@@ -1,0 +1,7 @@
+---
+import '@fontsource-variable/inter/wght.css';import '@fontsource-variable/inter-tight/wght.css';
+import '../styles/home-refined.css';import '../styles/site-pages.css';
+import Header from '../components/Header.astro';import Footer from '../components/Footer.astro';import Gallery from '../components/Gallery.astro';
+const {lang='ro',title='MarSoft — Technology for People',description='Technology for People.'}=Astro.props;
+---
+<!doctype html><html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><meta name="description" content={description}/><meta name="theme-color" content="#fff"/><title>{title}</title><link rel="icon" type="image/png" href="/brand/marsoft-approved.png"/></head><body id="top"><a class="skip-link" href="#content">{lang==='ro'?'Conținut':'Skip to content'}</a><Header lang={lang}/><main id="content"><slot/></main><Footer lang={lang}/><Gallery lang={lang}/><script>import '../scripts/motion';import '../scripts/contact';</script></body></html>

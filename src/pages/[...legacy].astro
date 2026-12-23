@@ -1,0 +1,10 @@
+---
+// Local path compatibility only. Existing externally hosted Google Play URLs are unchanged.
+export function getStaticPaths(){return [
+  {params:{legacy:'TimeGuard'},props:{target:'/en/apps/timeguard/privacy/'}},
+  {params:{legacy:'Privacy_Policy'},props:{target:'/ro/privacy/'}},
+  {params:{legacy:'MarSoft/Privacy_Policy'},props:{target:'/ro/privacy/'}},
+  {params:{legacy:'privacy-policy'},props:{target:'/ro/privacy/'}},
+];}
+return Astro.redirect(Astro.props.target,302);
+---

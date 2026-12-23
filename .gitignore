@@ -1,0 +1,16 @@
+node_modules/
+.npm-cache/
+dist/
+.astro/
+*.log
+.env
+.env.*
+!.env.example
+artifacts/
+.tmp/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore

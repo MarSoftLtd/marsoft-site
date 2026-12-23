@@ -1,0 +1,104 @@
+{
+  "retrieved": "2026-12-23T17:14:11.868Z",
+  "assets": [
+    {
+      "file": "/products/timeguard/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\TimeGuard\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.webp",
+      "sourceSHA256": "e8ab21d4eb4ba9cf1989ecda985d89b025d42add4df6dd3fb0255068a6f9410c"
+    },
+    {
+      "file": "/products/timeguard/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/XksPVTJ58IPYjvxPoT2KdzBwi1vBBbcXdYANyJXf0qMI-1Ou0wScG6s1TOZZuXC9eMauoIWU1UNaG4su4R9XHQ=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.timeguard.app&hl=en",
+      "sourceSHA256": "78ee9983cc1a51109d0ec23fdcf464ef6caec018d5a9261cca7001eda351985c"
+    },
+    {
+      "file": "/products/radio-style/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\Radio_stil\\app\\src\\main\\ic_launcher-playstore.png",
+      "sourceSHA256": "5ea479f3083a6bf1184cd56ecc315742a23b929fd13ffba95855efd4f9586d07"
+    },
+    {
+      "file": "/products/radio-style/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/s3iMQ6SR6SMowcsuwE0rolP9pEEWlkT3KkGxnwtOi8VeEvh2vJwqNBJ1iFgWfwwVyWnh1_yimMPHTgRg0_LXpg=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.radio.style&hl=en",
+      "sourceSHA256": "2859000ff2b1099aac60f0573a1498c41e2a64857929e0985ddafc74c67fe688"
+    },
+    {
+      "file": "/products/calendar-ortodox/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\CALENDAR_ORTODOX\\app\\src\\main\\ic_launcher-playstore.png",
+      "sourceSHA256": "636f7539cbc1be56df207d063fb3858d6b6f3490cc763653304153c3485887b7"
+    },
+    {
+      "file": "/products/calendar-ortodox/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/pcsb/AEecphZ8_s_tjoQFzrlSxXBocccpiOgBc0DyLlzaW5n-acNQvRBIQ--T54ngd9n5o9Fhn5JIWE-8PEyDQ_q19NgQZqW9ST4tiA=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.calend.ortod&hl=en",
+      "sourceSHA256": "3818627f556db4702489252cc0f4d2ae4d96bf303d04b8415f49d61bb962ae87"
+    },
+    {
+      "file": "/products/povesti/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\BibliaCopii\\app\\src\\main\\ic_launcher-playstore.png",
+      "sourceSHA256": "64aac44b69ccef984a6f99e9f2a1f78aedae9c067661305ffc757d28ee5b2777"
+    },
+    {
+      "file": "/products/povesti/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/w7TGtv_Bht2AhF4HMfKSkUn7xh1Kakgq0vnut_IcqASb7xjE86dGmUwl2e_CRYORAq6OZxddoEcdBrrN7XRI8M0=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.bibliacopii&hl=en",
+      "sourceSHA256": "a7267e6a1a95776ecdfae9e0ad5a91e2bb10a1bcca3f5905273914db4f679283"
+    },
+    {
+      "file": "/products/cuvant-ortodox/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\CUVANT_ORTODOX_2\\app\\src\\main\\ic_launcher-playstore.png",
+      "sourceSHA256": "7b09fd66e7a8a8f9a101692c09e8a9b7c77318b5ae420ab12691cde9670ac2e9"
+    },
+    {
+      "file": "/products/cuvant-ortodox/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/pcsb/AEecphZ6UGHq4uAK7PhpcZVdqCkw7MqeKXqZr80bAO1YbzOvxZ2qX_1vohVMleit7r9Q_-nnX6qiwKFG-oym2tg4KaLRg73_Ws0=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.cuvant.ortodox&hl=en",
+      "sourceSHA256": "7b09fd66e7a8a8f9a101692c09e8a9b7c77318b5ae420ab12691cde9670ac2e9"
+    },
+    {
+      "file": "/products/calendar-simplu/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\CalendarOrtodoxSimplu\\app\\src\\main\\ic_launcher-playstore.png",
+      "sourceSHA256": "f988ab2f7656ea89dcce262f84ba983728193fdc9ccd78cbd6f57213e50c716c"
+    },
+    {
+      "file": "/products/calendar-simplu/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/IhEjYsGbQC7pgBgqgMy4-YUSv5FIisJI_iTTFVHXMCf4ywvgtXx792TJacre1hqpONsJn-eF0-qTkukiOL29zg=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.calendar.simplu&hl=en",
+      "sourceSHA256": "e5c6eb7bf1d4d5aad220db6b3a8adadbc0a4a10420163cfb86924c860dd72578"
+    },
+    {
+      "file": "/products/memoriai/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\AIMemorySearch\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.webp",
+      "sourceSHA256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    {
+      "file": "/products/qr-scanner/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\QRCODE_MAR\\app\\src\\main\\ic_launcher-playstore.png",
+      "sourceSHA256": "07375fc979158b1831b4f11406c8c4bceb5d1d10184e23f5334b364a113abaeb"
+    },
+    {
+      "file": "/products/qr-scanner/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/Pn3uW4SK5FeAxqW-e-Qu_1s0D3UmBTgKGv_q_nbm57bGp3OdgvDyA7JF2V1LbRHOVnse-gGHTG6G5o50Vc0hSg=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.qrcode_mar.qrcode_mar&hl=en",
+      "sourceSHA256": "d4909b809dfbfa61eefcfe2050c8f44177ad45e624396dba8680c8aa951ba30f"
+    },
+    {
+      "file": "/products/sleep-tight-baby/icon.webp",
+      "source": "C:\\Users\\mstupu\\ANDROID_PROJECTS\\Lullaby\\app\\src\\main\\ic_launcher-playstore.png",
+      "sourceSHA256": "0d73c0081acfd611fbfa398adfc1be3ea54379f33bfb2d64d2b29fb5bcb90d2c"
+    },
+    {
+      "file": "/products/sleep-tight-baby/play-icon.webp",
+      "source": "https://play-lh.googleusercontent.com/CkZGyRoB4shZ_Cfz8uBhslgIVvC1AARwwW8MpAGdxhkhnECNyGbBvBd1XRDGXodrlW1YFKM45WhmmiOL-1vN=s512",
+      "listing": "https://play.google.com/store/apps/details?id=com.sleep.lullaby&hl=en",
+      "sourceSHA256": "c409d99f0ba86d62f544b32eacdd828c945a990cac8f7838e0b2e7b6b54e0038"
+    },
+    {
+      "file": "/products/vitaguard/icon.webp",
+      "source": "C:/Users/mstupu/ANDROID_PROJECTS/VitaGuard/app/src/main/res/drawable/ic_brand.xml",
+      "sourceSHA256": "f12e347321fa866f3af26cbfffc09adcb49071aa69137c6c05d118d9b65bb195",
+      "conversion": "Lossless geometry translation of Android vector to SVG, rendered as WebP. No new identity designed."
+    }
+  ]
+}

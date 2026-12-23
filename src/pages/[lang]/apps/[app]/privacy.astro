@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import {apps} from '../../../../data/apps';
+import {privacyContent,providerLinks,advertisingNotice} from '../../../../data/privacy-content';
+import {languages,type Language} from '../../../../i18n';
+export function getStaticPaths(){return languages.flatMap(lang=>apps.map(app=>({params:{lang,app:app.id},props:{app}})));}
+const {app}=Astro.props;const lang=Astro.params.lang as Language;const ro=lang==='ro';
+const policy=privacyContent[app.id];const copy=policy[lang];
+---
+<SiteLayout lang={lang} title={(ro?'Confidențialitate':'Privacy')+' — '+app.name+' — MarSoft'}>
+  <header class="page-heading container"><nav class="breadcrumb"><a href={'/'+lang+'/apps/'+app.id+'/'}>{app.name}</a><span>/</span><span>{ro?'Confidențialitate':'Privacy'}</span></nav><p class="eyebrow">MARSOFT / {ro?'CONFIDENȚIALITATE':'PRIVACY'}</p><h1>{ro?'Politica de confidențialitate':'Privacy policy'}</h1><p>{app.name}</p></header>
+  <div class="container page-body legal-grid"><nav class="legal-nav" aria-label={ro?'Informații juridice':'Legal information'}><a href={'/'+lang+'/apps/'+app.id+'/'}>{ro?'Despre aplicație':'About the app'}</a><a href="#local">{ro?'Date pe dispozitiv':'On-device data'}</a><a href="#services">{ro?'Servicii externe':'External services'}</a><a href="#control">{ro?'Gestionarea datelor':'Managing data'}</a><a href={'/'+lang+'/contact/?topic=privacy&app='+app.id}>{ro?'Contact și asistență':'Contact and support'}</a></nav><article class="legal-prose">
+    <h2>{ro?'Utilizarea aplicației':'Using the app'}</h2><p>{copy.account}</p>
+    <h2 id="local">{ro?'Date păstrate pe dispozitiv':'Data stored on your device'}</h2><p>{copy.local}</p>
+    <h2 id="services">{ro?'Servicii externe și date tehnice':'External services and technical data'}</h2><p>{copy.external}</p>
+    {policy.providers.includes('google')&&<p>{advertisingNotice[lang]}</p>}
+    <h2 id="control">{ro?'Gestionarea și ștergerea datelor':'Managing and removing data'}</h2><p>{copy.control}</p>
+    <p>{ro?'Datele locale sunt păstrate până când le modifici sau le elimini. Copiile de siguranță Android pot restaura unele preferințe, în funcție de aplicație și de setările dispozitivului. Datele tehnice prelucrate de furnizorii externi au perioade de păstrare și controale proprii, descrise în politicile lor.':'Local data remains until you change or remove it. Android backups may restore some preferences depending on the app and device settings. Technical information processed by external providers has separate retention periods and controls described in their policies.'}</p>
+    <h2>{ro?'Politicile serviciilor utilizate':'Policies for the services used'}</h2><ul>{policy.providers.flatMap(key=>providerLinks[key]).map(link=><li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.title}</a></li>)}</ul>
+    <h2>{ro?'Întrebări despre datele tale':'Questions about your data'}</h2><p>{ro?'Pentru asistență sau o solicitare privind datele administrate de MarSoft, folosește secțiunea comună de contact și selectează aplicația. Nu trimite parole, documente medicale sau alte informații sensibile.':'For support or a request about data managed by MarSoft, use the shared contact section and select the app. Do not send passwords, medical documents or other sensitive information.'}</p><p><a href={'/'+lang+'/contact/?topic=privacy&app='+app.id}>{ro?'Contact și asistență':'Contact and support'}</a> · <a href={'/'+lang+'/data-rights/'}>{ro?'Protecția datelor personale':'Personal data protection'}</a></p>
+  </article></div>
+</SiteLayout>

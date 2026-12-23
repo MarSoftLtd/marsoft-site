@@ -1,0 +1,4 @@
+---
+export function getStaticPaths(){return ['ro','en'].map(lang=>({params:{lang}}));}
+return Astro.redirect(`/${Astro.params.lang}/contact/?topic=support`,302);
+---

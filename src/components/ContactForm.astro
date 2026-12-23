@@ -1,0 +1,17 @@
+---
+import {apps} from '../data/apps';import {contact} from '../data/contact';
+const {lang='ro',topic='general',app=''}=Astro.props;const ro=lang==='ro';
+---
+<form class="contact-form" data-contact-form data-lang={lang} data-recipient={contact.email}>
+  <noscript><p class="noscript-note">{ro?'Formularul necesită JavaScript. Poți scrie direct la':'The form needs JavaScript. You can email'} <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></noscript>
+  <div class="form-grid"><label class="form-field">{ro?'Nume':'Name'}<input name="name" autocomplete="name" required maxlength="100"/></label><label class="form-field">{ro?'Adresa ta de e-mail':'Your email address'}<input name="email" type="email" autocomplete="email" required maxlength="254"/></label>
+    <label class="form-field">{ro?'Subiect':'Topic'}<select name="topic" required><option value="general" selected={topic==='general'}>{ro?'Contact general':'General enquiry'}</option><option value="support" selected={topic==='support'}>{ro?'Asistență tehnică':'Technical support'}</option><option value="partnership" selected={topic==='partnership'}>{ro?'Colaborări și parteneriate':'Collaborations & partnerships'}</option><option value="privacy" selected={topic==='privacy'}>{ro?'Confidențialitate':'Privacy'}</option></select></label>
+    <label class="form-field">{ro?'Aplicație':'Application'}<select name="app"><option value="">{ro?'MarSoft / Selectează aplicația':'MarSoft / Select an app'}</option>{apps.map(a=><option value={a.id} selected={a.id===app}>{a.name}</option>)}</select></label>
+    <label class="form-field full">{ro?'Mesaj':'Message'}<textarea name="message" required minlength="15" maxlength="6000" rows="6"></textarea></label>
+  </div>
+  <label class="form-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"/></label>
+  <p class="form-note">{ro?'Nu include parole, documente medicale sau alte date sensibile. Pentru asistență, descrie problema și versiunea aplicației.':'Do not include passwords, medical documents or other sensitive information. For support, describe the issue and the app version.'}</p>
+  <label class="form-confirm"><input name="acknowledge" type="checkbox" required/><span>{ro?'Am citit':'I have read the'} <a href={`/${lang}/privacy/`}>{ro?'informațiile privind confidențialitatea':'privacy information'}</a> {ro?'și doresc să fiu contactat(ă) pentru această solicitare.':'and would like to be contacted about this enquiry.'}</span></label>
+  <div class="form-actions"><button class="button button-primary" type="submit">{ro?'Trimite mesajul':'Send message'}<span aria-hidden="true">↗</span></button><a class="text-link email-fallback" href={`mailto:${contact.email}`}>{ro?'Folosește aplicația de e-mail':'Use your email app'}<span aria-hidden="true">↗</span></a></div>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

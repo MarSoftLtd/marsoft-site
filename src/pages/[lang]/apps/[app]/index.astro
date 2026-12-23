@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../../../layouts/SiteLayout.astro';import ProductVisual from '../../../../components/ProductVisual.astro';
+import {apps} from '../../../../data/apps';import {galleryImages} from '../../../../data/visuals';import {languages,type Language} from '../../../../i18n';
+import {featureCopy} from '../../../../data/feature-copy';
+export function getStaticPaths(){return languages.flatMap(lang=>apps.map(app=>({params:{lang,app:app.id},props:{app}})));}
+const {app}=Astro.props;const lang=Astro.params.lang as Language;const ro=lang==='ro';
+---
+<SiteLayout lang={lang} title={`${app.name} — MarSoft`} description={app.description[lang]}>
+  <div class="container page-body" style={`--accent:${app.color}`}>
+    <nav class="breadcrumb" aria-label={ro?'Localizare':'Breadcrumb'} style="margin-top:24px"><a href={`/${lang}/`}>MarSoft</a><span>/</span><a href={`/${lang}/#applications`}>{ro?'Aplicații':'Apps'}</a><span>/</span><span>{app.name}</span></nav>
+    <section class="detail-hero"><div class="detail-copy"><p class="eyebrow">{app.category[lang]}</p><h1>{app.name}</h1><p class="product-description">{app.description[lang]}</p>{app.inDevelopment&&<p class="status">{ro?'În dezvoltare':'In development'}</p>}<div class="product-actions">{app.package?<a class="button button-product" href={`https://play.google.com/store/apps/details?id=${app.package}&hl=${lang}`} target="_blank" rel="noopener noreferrer">Google Play<span aria-hidden="true">↗</span></a>:<a class="button button-product" href={`/${lang}/contact/?topic=support&app=${app.id}`}>{ro?'Întreabă-ne despre aplicație':'Ask us about the app'}<span aria-hidden="true">↗</span></a>}<a class="text-link" href={`/${lang}/apps/${app.id}/privacy/`}>{ro?'Confidențialitate':'Privacy'}<span aria-hidden="true">→</span></a></div></div><ProductVisual app={app} lang={lang}/></section>
+    <section class="detail-section"><p class="eyebrow">{ro?'EXPERIENȚA':'THE EXPERIENCE'}</p><h2>{app.headline[lang].join(' ')}</h2><p>{app.description[lang]}</p><div class="feature-columns">{app.features[lang].map((feature,index)=><div><h3>{feature}</h3><p>{featureCopy[app.id][lang][index]}</p></div>)}</div></section>
+    <section class="detail-section" id="gallery"><h2>{ro?'Universul vizual':'The visual world'}</h2><p>{ro?'Imagini reprezentative pentru domeniul aplicației și identitatea sa oficială.':'Representative imagery for the application’s domain and its official identity.'}</p><div class="detail-gallery">{galleryImages(app.id).map((src,i)=><button data-gallery={app.id} data-gallery-index={i} aria-label={`${ro?'Deschide imaginea':'Open image'} ${i+1} — ${app.name}`}><img src={src} class={i>0?'icon-study':undefined} alt={`${app.name} — ${i===0?(ro?'imagine de domeniu':'domain illustration'):(ro?'pictogramă oficială':'official icon')}`} width="1400" height="933" loading="lazy"/><span class="image-expand" aria-hidden="true">↗</span></button>)}</div></section>
+    <section class="detail-section detail-links"><a href={`/${lang}/apps/${app.id}/privacy/`}>{ro?'Politica de confidențialitate':'Privacy policy'}<span aria-hidden="true">↗</span></a><a href={`/${lang}/contact/?topic=support&app=${app.id}`}>{ro?'Asistență tehnică':'Technical support'}<span aria-hidden="true">↗</span></a></section>
+  </div>
+</SiteLayout>

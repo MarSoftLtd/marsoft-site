@@ -1,0 +1,91 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/inter-tight/wght.css';
+import '../../styles/home-refined.css';
+import '../../styles/site-pages.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Gallery from '../../components/Gallery.astro';
+import ProductVisual from '../../components/ProductVisual.astro';
+import {contact} from '../../data/contact';
+import {editorial} from '../../data/visuals';
+import { apps, productAsset as asset } from '../../data/apps';
+import { languages, messages, type Language } from '../../i18n';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language;
+const t = messages[lang];
+const ro=lang==='ro';
+const ui={
+  gallery:ro?'Vezi imaginile':'View gallery', details:ro?'Descoperă VitaGuard':'Discover VitaGuard',
+  collection:ro?'Fiecare zi. Mai multe posibilități.':'Every day. More possibilities.',
+  collectionNote:ro?'Pentru sănătate. Pentru timp. Pentru bucuria de a descoperi.':'For your health. For your time. For the joy of discovery.',
+  selected:ro?'APLICAȚII CREATE PENTRU VIAȚA REALĂ':'APPS MADE FOR REAL LIFE',
+  more:ro?'O lume întreagă de descoperit.':'A whole world to discover.',
+  moreNote:ro?'Lucruri care contează, aduse mai aproape.':'Bringing the things that matter closer.',
+  crafted:ro?'Gândite cu grijă. Create cu pasiune.':'Thoughtfully designed. Made with passion.',
+  close:ro?'Închide galeria':'Close gallery', image:ro?'Imagine':'Image',
+  prev:ro?'Imaginea anterioară':'Previous image',next:ro?'Imaginea următoare':'Next image',
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" /><meta name="theme-color" content="#ffffff" />
+    <meta name="description" content={t.studioText} /><title>MarSoft — Technology for People</title>
+    <link rel="icon" type="image/png" href="/brand/marsoft-approved.png" />
+    <link rel="alternate" hreflang="ro" href="/ro/" /><link rel="alternate" hreflang="en" href="/en/" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#applications">{t.navApps}</a>
+    <Header lang={lang}/>
+    <main>
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy"><p class="eyebrow"><span></span>{t.eyebrow}</p>
+          <h1 id="hero-title"><span>{t.headline[0]}</span><span class="gradient-type">{t.headline[1]}</span></h1>
+          <p class="intro">{t.intro.join(' ')}</p>
+          <div class="hero-actions"><a class="button button-primary" href="#applications">{t.explore}<span aria-hidden="true">↗</span></a><a class="text-link" href="#studio">{t.aboutStudio}<span aria-hidden="true">→</span></a></div>
+          <div class="hero-signature"><span class="signature-line"></span><span>Technology for People.</span></div>
+        </div>
+        <div class="hero-composition" aria-label={ro?'Aplicații MarSoft':'MarSoft apps'}>
+          <div class="light-field" aria-hidden="true"></div><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+          <a class="floating-app hero-vita" href="#vitaguard"><img src={asset('vitaguard','icon')} alt="VitaGuard" width="192" height="192" /><span>VitaGuard <small>{ro?'Grijă pentru tine.':'Care for you.'}</small></span><i aria-hidden="true">↗</i></a>
+          <a class="floating-app hero-time" href="#timeguard"><img class="hero-time-art" src={editorial('timeguard')} alt="" width="1400" height="933"/><img class="hero-time-icon" src={asset('timeguard','play-icon')} alt="" width="512" height="512"/><span>TimeGuard<small>{ro?'Timp pentru tine.':'Time for you.'}</small></span><i aria-hidden="true">↗</i></a>
+          <a class="floating-app hero-radio" href="#radio-style"><img src={asset('radio-style','play-icon')} alt="Radio Style" width="512" height="512" /><span class="sound-bars" aria-hidden="true">{Array.from({length:15},(_,i)=><i style={`--bar:${i};--height:${[22,45,68,35,85,56,100,63,38,77,50,91,34,65,24][i]}%`}></i>)}</span><span>Radio Style <small>Live Radio</small></span></a>
+          <a class="satellite satellite-one" href="#povesti"><img src={asset('povesti','play-icon')} alt="100 de Povești Minunate" width="512" height="512" /></a>
+          <a class="satellite satellite-two" href="#sleep-tight-baby"><img src={asset('sleep-tight-baby','play-icon')} alt="Sleep Tight Baby" width="512" height="512" /></a>
+          <span class="composition-note">{ro?'Un univers de idei. O singură pasiune.':'A universe of ideas. One shared passion.'}</span>
+        </div>
+      </section>
+      <div class="product-rail container" aria-label={t.navApps}>{apps.map(app=><a href={`#${app.id}`} title={app.name}>{app.id!=='memoriai'&&<img src={asset(app.id,app.icon)} alt="" width="512" height="512" />}<span>{app.id==='radio-style'?'Radio Style':app.id==='calendar-ortodox'?'Calendar 2027':app.id==='calendar-simplu'?(ro?'Calendar Simplu':'Simple Calendar'):app.id==='povesti'?(ro?'100 de Povești':'100 Stories'):app.id==='qr-scanner'?'QR Scanner':app.name}</span></a>)}</div>
+      <section class="applications" id="applications" aria-labelledby="apps-title">
+        <div class="collection-heading container" data-reveal><p class="eyebrow">{ui.selected}</p><div><h2 id="apps-title">{ui.collection}</h2><p>{ui.collectionNote}</p></div></div>
+        {apps.slice(0,3).map((app,index)=>(
+          <article class:list={['showcase',app.id]} id={app.id} data-product={app.id} style={`--accent:${app.color}`}>
+            <div class="showcase-inner container"><div class="showcase-copy" data-reveal>
+              <div class="product-brand"><img src={asset(app.id,app.icon)} alt="" width="512" height="512" /><h3>{app.id==='radio-style'?'Radio Style':app.name}</h3></div>
+              <p class="eyebrow product-category">{app.category[lang]}</p><h2>{app.headline[lang].map(line=><span>{line}</span>)}</h2><p class="product-description">{app.description[lang]}</p>
+              <ul class="feature-list">{app.features[lang].map(feature=><li><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
+              <div class="product-actions"><a class="text-link product-details" href={`/${lang}/apps/${app.id}/`}>{ro?'Despre aplicație':'About the app'}<span aria-hidden="true">→</span></a>{app.package?<a class="button button-product" href={`https://play.google.com/store/apps/details?id=${app.package}&hl=${lang}`} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l11 9L4 21V3Zm12 8 3-2L7 3l9 8Zm0 2 3 2-12 6 9-8Zm1-1 3-2 2 2-2 2-3-2Z" fill="currentColor"/></svg>Google Play<span aria-hidden="true">↗</span></a>:<button class="button button-product" data-gallery={app.id}>{ui.details}<span aria-hidden="true">↗</span></button>}<button class="text-link" data-gallery={app.id}>{ui.gallery}<span aria-hidden="true">+</span></button></div>
+            </div>
+            <div class="showcase-art" data-reveal><ProductVisual app={app} lang={lang}/></div></div>
+          </article>
+        ))}
+        <div class="collection-heading secondary-heading container" data-reveal><p class="eyebrow">{ro?'COLECȚIA MARSOFT':'MARSOFT COLLECTION'}</p><div><h2>{ui.more}</h2><p>{ui.moreNote}</p></div></div>
+        <div class="discovery-grid container">{apps.slice(3).map(app=>(
+          <article class:list={['discovery-product',app.id,{'wide-product':app.id==='sleep-tight-baby'}]} id={app.id} data-product={app.id} style={`--accent:${app.color}`} data-reveal>
+            <ProductVisual app={app} lang={lang}/>
+            <div class="discovery-copy"><p class="eyebrow">{app.category[lang]}</p><h3>{app.name}</h3><h2>{app.headline[lang].join(' ')}</h2><p>{app.description[lang]}</p>
+              <div class="discovery-actions"><a class="text-link" href={`/${lang}/apps/${app.id}/`}>{ro?'Descoperă':'Explore'}<span aria-hidden="true">↗</span></a>{app.package?<a class="text-link" href={`https://play.google.com/store/apps/details?id=${app.package}&hl=${lang}`} target="_blank" rel="noopener noreferrer">Google Play<span aria-hidden="true">↗</span></a>:<span class="status"><span></span>{t.development}</span>}<button class="text-link gallery-link" data-gallery={app.id}>{ui.gallery}<span aria-hidden="true">+</span></button></div>
+            </div>
+          </article>
+        ))}</div>
+      </section>
+      <section class="studio container editorial-studio" id="studio" aria-labelledby="studio-title"><div class="studio-identity"><p class="eyebrow">{t.navStudio} / {ro?'ROMÂNIA':'ROMANIA'}</p><img src="/brand/marsoft-approved.png" alt="MarSoft — Technology for People" width="2172" height="724" loading="lazy"/><span class="studio-spectrum" aria-hidden="true"></span><p>{ro?'Design cu sens. Tehnologie cu grijă.':'Meaningful design. Thoughtful technology.'}</p></div><div class="studio-copy" data-reveal><h2 id="studio-title">{ui.crafted}</h2><p>{ro?'MarSoft este un studio digital din România. Creăm aplicații care aduc ordine în activitățile de zi cu zi și fac loc lucrurilor importante: sănătate, timp, cultură și familie.':'MarSoft is a digital studio based in Romania. We create apps that bring clarity to everyday routines and make room for what matters: health, time, culture and family.'}</p><p>{ro?'De la prima idee la fiecare detaliu al experienței, punem accent pe utilitate, claritate și identitatea fiecărui produs. Technology for People este principiul care le unește.':'From the first idea to every detail of the experience, we focus on usefulness, clarity and each product’s identity. Technology for People is the principle that connects them.'}</p><a class="text-link" href={`/${lang}/contact/?topic=partnership`}>{ro?'Să creăm ceva împreună':'Let’s create something together'}<span aria-hidden="true">↗</span></a></div></section>
+      <section class="contact container contact-editorial" id="contact" aria-labelledby="contact-title" data-reveal><div class="contact-lead"><p class="eyebrow">{t.navContact}</p><h2 id="contact-title">{t.contactTitle}</h2><a class="contact-address" href={`mailto:${contact.email}`}>{contact.email}<span aria-hidden="true">↗</span></a></div><div class="contact-paths"><a href={`/${lang}/contact/?topic=support`}><span>{ro?'Asistență pentru aplicații':'App support'}</span><small>{ro?'Alege aplicația și spune-ne cu ce te putem ajuta.':'Choose an app and tell us how we can help.'}</small><i aria-hidden="true">↗</i></a><a href={`/${lang}/contact/?topic=partnership`}><span>{ro?'Colaborări & parteneriate':'Collaborations & partnerships'}</span><small>{ro?'Idei, proiecte și conversații care merită începute.':'Ideas, projects and conversations worth starting.'}</small><i aria-hidden="true">↗</i></a></div></section>
+    </main>
+    <Footer lang={lang}/>
+    <Gallery lang={lang}/>
+    <script>import '../../scripts/motion';import '../../scripts/contact';</script>
+  </body>
+</html>

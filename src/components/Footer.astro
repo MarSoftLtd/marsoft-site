@@ -1,0 +1,6 @@
+---
+import {contact} from '../data/contact';
+const {lang='ro'}=Astro.props;const ro=lang==='ro';
+const links=[['/#applications',ro?'Aplicații':'Apps'],['/#studio',ro?'Despre studio':'About the studio'],['/contact/',ro?'Contact și asistență':'Contact and support'],['/privacy/',ro?'Confidențialitate':'Privacy'],['/terms/',ro?'Termeni și condiții':'Terms of use'],['/data-rights/',ro?'Protecția datelor':'Data protection']];
+---
+<footer class="site-footer"><div class="footer-main container"><a class="brand" href={`/${lang}/`} aria-label="MarSoft"><img src="/brand/marsoft-approved.png" alt="MarSoft — Technology for People" width="2172" height="724" loading="lazy" /></a><nav aria-label={ro?'Navigare subsol':'Footer navigation'}>{links.map(([href,label])=><a href={`/${lang}${href}`}>{label}</a>)}</nav><a class="footer-email" href={`mailto:${contact.email}`}>{contact.email}</a></div><div class="footer-bottom container"><span>© {new Date().getFullYear()} MarSoft · Technology for People</span><a href="#top">{ro?'Înapoi sus':'Back to top'}<span aria-hidden="true">↑</span></a></div></footer>

@@ -1,0 +1,43 @@
+export const languages = ['ro', 'en'] as const;
+export type Language = typeof languages[number];
+
+export const messages = {
+  ro: {
+    title: 'MarSoft — prototip local',
+    explore: 'Explorează aplicațiile', aboutStudio: 'Despre studio', projects: 'proiecte', studioShort: 'Studio digital din România.',
+    navApps: 'Aplicații', navStudio: 'Studio', navContact: 'Contact',
+    eyebrow: 'STUDIO DIGITAL / ROMÂNIA',
+    headline: ['Idei care', 'prind viață.'],
+    intro: ['Aplicații inteligente, create cu pasiune,', 'pentru oameni și pentru o viață mai bună.'],
+    collection: 'Aplicațiile noastre', collectionNote: 'Technology for People.',
+    studioTitle: 'Tehnologie pentru oameni.',
+    studioText: 'MarSoft este un studio digital din România. Creăm aplicații cu pasiune, pentru oameni și pentru o viață mai bună.',
+    contactTitle: 'Să păstrăm legătura.', publicSite: 'Vizitează MarSoft.ro', top: 'Înapoi sus',
+    awaiting: 'Referințele vizuale aprobate sunt necesare pentru implementarea homepage-ului.',
+    note: 'Structura tehnică este pregătită. Logo-ul și compoziția nu sunt înlocuite cu variante inventate.',
+    apps: 'Ordinea aplicațiilor',
+    development: 'în dezvoltare',
+    technical: 'Verificare tehnică a motorului grafic',
+    technicalNote: 'Test tehnic izolat. Nu reprezintă homepage-ul sau o propunere de design.',
+    home: 'Înapoi',
+  },
+  en: {
+    title: 'MarSoft — local prototype',
+    explore: 'Explore our apps', aboutStudio: 'About the studio', projects: 'projects', studioShort: 'Digital studio based in Romania.',
+    navApps: 'Apps', navStudio: 'Studio', navContact: 'Contact',
+    eyebrow: 'DIGITAL STUDIO / ROMANIA',
+    headline: ['Ideas that', 'come to life.'],
+    intro: ['Intelligent apps, created with passion,', 'for people and for a better life.'],
+    collection: 'Our applications', collectionNote: 'Technology for People.',
+    studioTitle: 'Technology for people.',
+    studioText: 'MarSoft is a digital studio from Romania. We create apps with passion, for people and for a better life.',
+    contactTitle: 'Let’s stay in touch.', publicSite: 'Visit MarSoft.ro', top: 'Back to top',
+    awaiting: 'The approved visual references are required to implement the homepage.',
+    note: 'The technical foundation is ready. The logo and composition will not be replaced with invented alternatives.',
+    apps: 'Application order',
+    development: 'in development',
+    technical: 'Graphics engine technical check',
+    technicalNote: 'Isolated technical test. This is neither the homepage nor a design proposal.',
+    home: 'Back',
+  },
+} as const;

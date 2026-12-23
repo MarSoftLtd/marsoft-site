@@ -1,0 +1,13 @@
+---
+import {editorial} from '../data/visuals';
+import {productAsset} from '../data/apps';
+const {app,lang='ro',interactive=true}=Astro.props;
+const Tag=interactive?'button':'div';
+---
+<Tag class:list={['product-visual',`art-${app.id}`]} data-gallery={interactive?app.id:undefined} aria-label={interactive?`${lang==='ro'?'Vezi imaginile':'View gallery'} — ${app.name}`:undefined}>
+  <img class="editorial-image" src={editorial(app.id)} alt={`${lang==='ro'?'Ilustrație de domeniu':'Domain illustration'} — ${app.name}`} width="1400" height="933" loading="lazy" />
+  <span class="editorial-shade" aria-hidden="true"></span>
+  {app.id!=='memoriai'&&<img class="official-art-icon" src={productAsset(app.id,app.icon)} alt="" width="512" height="512" loading="lazy" />}
+  <span class="art-brand-label">{app.id==='radio-style'?'Radio Style':app.name}</span>
+  {interactive&&<span class="image-expand" aria-hidden="true">↗</span>}
+</Tag>

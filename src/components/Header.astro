@@ -1,0 +1,10 @@
+---
+import {messages} from '../i18n';
+const {lang='ro'}=Astro.props;const t=messages[lang as 'ro'|'en'];
+const current=Astro.url.pathname.replace(/^\/(ro|en)\/?/,'/');
+---
+<header class="header"><div class="header-inner container">
+  <a class="brand" href={`/${lang}/`} aria-label="MarSoft — Technology for People"><img src="/brand/marsoft-approved.png" alt="MarSoft — Technology for People" width="2172" height="724" fetchpriority="high" /></a>
+  <nav class="navigation" aria-label={lang==='ro'?'Navigare principală':'Main navigation'}><a href={`/${lang}/#applications`} data-section="applications">{t.navApps}</a><a href={`/${lang}/#studio`} data-section="studio">{t.navStudio}</a><a href={`/${lang}/#contact`} data-section="contact">{t.navContact}</a></nav>
+  <nav class="languages" aria-label={lang==='ro'?'Limba':'Language'}><a href={`/ro${current}`} lang="ro" aria-label="Română" aria-current={lang==='ro'?'page':undefined}>RO</a><span aria-hidden="true">/</span><a href={`/en${current}`} lang="en" aria-label="English" aria-current={lang==='en'?'page':undefined}>EN</a></nav>
+</div></header>

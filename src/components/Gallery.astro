@@ -1,0 +1,6 @@
+---
+import {apps} from '../data/apps';import {galleryImages} from '../data/visuals';
+const {lang='ro'}=Astro.props;const ro=lang==='ro';
+---
+<dialog class="gallery-dialog" aria-labelledby="gallery-title"><div class="gallery-shell"><div class="gallery-toolbar"><h2 id="gallery-title"></h2><button class="gallery-close" aria-label={ro?'Închide galeria':'Close gallery'}>×</button></div><div class="gallery-stage"><button class="gallery-prev" aria-label={ro?'Imaginea anterioară':'Previous image'}>←</button><img class="gallery-image" alt="" /><button class="gallery-next" aria-label={ro?'Imaginea următoare':'Next image'}>→</button></div><p class="gallery-count" aria-live="polite"></p></div></dialog>
+<script type="application/json" id="gallery-data" set:html={JSON.stringify(apps.map(app=>({id:app.id,name:app.name,images:galleryImages(app.id),label:ro?'Imagine':'Image'})))}></script>
